@@ -89,11 +89,15 @@ function SearchField(p) {
     h('input', { type: 'search', 'aria-label': p['aria-label'] || 'Search', placeholder: p.placeholder || 'Search here...', value: c[0], disabled: p.disabled, onChange: function (e) { c[1](e.target.value); } }),
     !left && h('button', { type: 'submit', className: 'nsl-search__go', 'aria-label': 'Search', disabled: p.disabled }, h(Icon, { name: 'nsl-search', size: 20 })));
 }
-function highlight(text, q) {
-  if (!q) return text;
-  var i = text.toLowerCase().indexOf(q.toLowerCase());
-  if (i < 0) return text;
-  return [text.slice(0, i), h('mark', { key: 'm', className: 'nsl-psearch__match' }, text.slice(i, i + q.length)), text.slice(i + q.length)];
+/* every word of the query is marked on its own, as in SearchResult: "dl380 nvme" marks both DL380 and NVMe */
+function highlight(text, q) { return markTerms(text, q, 'nsl-psearch__match'); }
+function markTerms(text, q, cls) {
+  if (!q || typeof text !== 'string') return text;
+  var words = String(q).split(/\s+/).filter(Boolean);
+  var terms = words.filter(function (t) { return t.length > 1 || words.length === 1; }).sort(function (a, b) { return b.length - a.length; }).map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+  if (!terms.length) return text;
+  var re = new RegExp('(' + terms.join('|') + ')', 'ig');
+  return text.split(re).map(function (part, i) { return i % 2 ? h('mark', { key: i, className: cls }, part) : part; });
 }
 function PredictiveSearch(p) {
   var groups = p.groups || [];
@@ -725,10 +729,15 @@ function ProductCard(p) {
   var preset = CTA_PRESETS[p.ctaType || 'cart'] || CTA_PRESETS.cart;
   var specs = (p.specs || []).slice(0, p.maxSpecs !== undefined ? p.maxSpecs : 6);
   var showBadges = p.badges && p.badges.length;
-  return h('article', { className: cx('nsl-pcard', p.compact && 'nsl-pcard--compact', p.className) },
+  /* hover: list of opt-in effects — 'lift' (card rises 4px), 'zoom' (photo scales up), 'glow' (light follows the cursor, brand edge). Default: shadow only. */
+  var fx = p.hover === true ? ['lift', 'zoom', 'glow'] : (Array.isArray(p.hover) ? p.hover : (typeof p.hover === 'string' && p.hover !== 'none' ? p.hover.split(/[\s,]+/) : []));
+  var glow = fx.indexOf('glow') > -1;
+  var onMove = glow ? function (e) { var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--nsl-pcard-mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--nsl-pcard-my', (e.clientY - r.top) + 'px'); } : undefined;
+  return h('article', { className: cx('nsl-pcard', p.compact && 'nsl-pcard--compact', fx.indexOf('lift') > -1 && 'nsl-pcard--lift', fx.indexOf('zoom') > -1 && 'nsl-pcard--zoom', glow && 'nsl-pcard--glow', p.className), onPointerMove: onMove },
     (showBadges || p.discount) && h('div', { className: 'nsl-pcard__badges' }, h('div', { className: 'nsl-pcard__badgeset' }, (p.badges || []).map(function (b) { return h(ProductBadge, { key: b, type: b }); })), p.discount && h('span', { className: 'nsl-pcard__discount' }, p.discount)),
     p.showImage !== false && h('div', { className: 'nsl-pcard__image' }, p.image ? h('img', { src: p.image, alt: '' }) : null),
     h('h3', { className: 'nsl-pcard__title' }, h('a', { href: p.href || '#' }, p.title)),
+    p.description && h('p', { className: 'nsl-pcard__desc' }, p.description),
     specs.length > 0 && h(SpecList, { items: specs, variant: p.specVariant === 'text' ? 'text' : 'icons' }),
     h('div', { className: 'nsl-pcard__foot' }, h(Price, { prefix: p.pricePrefix === undefined ? 'from' : p.pricePrefix, value: p.price, oldValue: p.oldPrice }),
       h(Button, { variant: p.ctaVariant || 'primary-subtle', size: p.compact ? 'md' : 'lg', iconLeft: p.ctaIcon || preset.icon, fullWidth: true, onClick: p.onAction || p.onAdd }, p.cta || preset.label)));
@@ -840,22 +849,30 @@ function Modal(p) {
 }
 
 /* ---------- Filters ---------- */
+function FilterSection(p) {
+  var st = useState(p.open !== false), open = st[0];
+  var id = useId();
+  return h('div', { className: cx('nsl-filters__sec', open && 'is-open') },
+    h('button', { type: 'button', className: 'nsl-filters__head', 'aria-expanded': open, 'aria-controls': id, onClick: function () { st[1](!open); } },
+      h('span', { className: 'nsl-filters__title' }, p.title),
+      h(Icon, { name: open ? 'chevron-up' : 'chevron-down', size: p.size === 'sm' ? 16 : 20 })),
+    h('div', { id: id, className: 'nsl-filters__body', hidden: !open }, p.children));
+}
 function FilterPanel(p) {
-  var groups = p.groups || [];
-  return h('form', { className: cx('nsl-filters', 'nsl-filters--' + (p.size || 'md'), p.className), onSubmit: function (e) { e.preventDefault(); if (p.onApply) p.onApply(); } },
-    groups.map(function (g) { return h(CheckboxGroup, { key: g.title, label: g.title, options: g.options, defaultValue: g.selected || [], size: p.size || 'md' }); }),
-    p.price && h('fieldset', { className: cx('nsl-group', 'nsl-group--' + (p.size || 'md')) }, h('legend', { className: 'nsl-group__legend' }, 'Price'), h(PriceRange, { min: p.price[0], max: p.price[1], size: p.size || 'md' })),
-    p.onApply !== false && h(Button, { type: 'submit', variant: 'primary', size: p.size === 'sm' ? 'sm' : 'md', fullWidth: true }, p.applyLabel || 'Apply Filters'));
+  var groups = p.groups || [], size = p.size || 'md', col = !!p.collapsible;
+  function wrap(key, title, open, el) { return col ? h(FilterSection, { key: key, title: title, open: open, size: size }, el) : h(Fragment, { key: key }, el); }
+  return h('form', { className: cx('nsl-filters', 'nsl-filters--' + size, col && 'nsl-filters--collapsible', p.className), onSubmit: function (e) { e.preventDefault(); if (p.onApply) p.onApply(); } },
+    groups.map(function (g) {
+      var radio = g.type === 'radio', sel = g.selected;
+      var dv = radio ? (Array.isArray(sel) ? sel[0] : sel) || null : (Array.isArray(sel) ? sel : sel ? [sel] : []);
+      return wrap(g.title, g.title, g.open, h(radio ? RadioGroup : CheckboxGroup, { label: g.title, options: g.options, defaultValue: dv, size: size }));
+    }),
+    p.price && wrap('__price', p.priceLabel || 'Price', p.priceOpen, h('fieldset', { className: cx('nsl-group', 'nsl-group--' + size) }, h('legend', { className: 'nsl-group__legend' }, p.priceLabel || 'Price'), h(PriceRange, { min: p.price[0], max: p.price[1], size: size }))),
+    p.onApply !== false && h(Button, { type: 'submit', variant: 'primary', size: size === 'sm' ? 'sm' : 'md', fullWidth: true }, p.applyLabel || 'Apply Filters'));
 }
 
 /* ---------- Search ---------- */
-function highlightTerms(text, q) {
-  if (!q || typeof text !== 'string') return text;
-  var terms = String(q).split(/\s+/).filter(function (t) { return t.length > 1; }).map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
-  if (!terms.length) return text;
-  var re = new RegExp('(' + terms.join('|') + ')', 'ig');
-  return text.split(re).map(function (part, i) { return i % 2 ? h('mark', { key: i, className: 'nsl-sres__match' }, part) : part; });
-}
+function highlightTerms(text, q) { return markTerms(text, q, 'nsl-sres__match'); }
 function SearchSummary(p) {
   var n = p.count, vars = p.variants || [];
   return h('div', { className: cx('nsl-ssum', p.className) },
@@ -874,6 +891,11 @@ function SectionHeader(p) {
     (p.action || p.children) && h('div', { className: 'nsl-shead__aside' }, p.children,
       p.action && h(Link, { href: p.action.href, iconRight: 'arrow-right' }, p.action.label)));
 }
+/* the picture links to the same page as the title; it is a duplicate link, so it stays out of the tab order and the accessibility tree */
+function srMedia(p, icon) {
+  var img = h(ImageFrame, { ratio: '3:2', src: p.image, placeholderIcon: p.icon || icon });
+  return p.href ? h('a', { className: 'nsl-sres__media', href: p.href, tabIndex: -1, 'aria-hidden': 'true' }, img) : h('div', { className: 'nsl-sres__media' }, img);
+}
 function SearchResult(p) {
   var kind = p.kind || 'product';
   var title = h('a', { href: p.href || '#' }, highlightTerms(p.title, p.query));
@@ -889,14 +911,14 @@ function SearchResult(p) {
         }))));
   }
   if (kind === 'article') return h('article', { className: cx('nsl-sres', 'nsl-sres--article', p.className) },
-    h('div', { className: 'nsl-sres__media' }, h(ImageFrame, { ratio: '3:2', src: p.image, placeholderIcon: p.icon || 'file-text' })),
+    srMedia(p, 'file-text'),
     h('div', { className: 'nsl-sres__body' },
       h('div', { className: 'nsl-sres__meta' }, h('span', { className: 'nsl-sres__type' }, p.typeLabel || 'Blog'), p.meta && h('span', null, p.meta)),
       h('h3', { className: 'nsl-sres__title nsl-sres__title--sans' }, title),
       p.excerpt && h('p', { className: 'nsl-sres__excerpt' }, p.excerpt)));
   var preset = CTA_PRESETS[p.ctaType || 'cart'] || CTA_PRESETS.cart;
   return h('article', { className: cx('nsl-sres', 'nsl-sres--product', p.className) },
-    h('div', { className: 'nsl-sres__media' }, h(ImageFrame, { ratio: '3:2', src: p.image, placeholderIcon: p.icon || 'hard-drive' })),
+    srMedia(p, 'hard-drive'),
     h('div', { className: 'nsl-sres__body' },
       h('div', { className: 'nsl-sres__meta' }, p.typeLabel && h('span', { className: 'nsl-sres__type' }, p.typeLabel), (p.badges || []).map(function (b) { return h(ProductBadge, { key: b, type: b }); })),
       h('h3', { className: 'nsl-sres__title' }, title),

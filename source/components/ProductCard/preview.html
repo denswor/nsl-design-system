@@ -1,4 +1,4 @@
-<!-- @dsCard group="Cards" height=2026 width=1160 -->
+<!-- @dsCard group="Cards" height=2700 width=1160 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ProductCard</title>
@@ -66,6 +66,7 @@
 </script>
 <script>
 var N = window.NSL, h = React.createElement;
+var IMG='https://newserverlife.com/upload/iblock/4f6/640_site.webp';
 ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b',null,'Playground'), h(Playground,{name:'ProductCard',component:N.ProductCard,base:{title:'Dell PowerEdge R6525 10SFF NVMe',price:6560,specs:SPECS},wrap:function(e){return h('div',{style:{width:343}},e)},controls:[
  {prop:'badges',type:'enum',value:'in-stock+hot',map:function(v){return v?v.split('+'):[]},options:[{label:'none',value:''},{label:'in-stock',value:'in-stock'},{label:'in-stock+hot',value:'in-stock+hot'},{label:'new',value:'new'},{label:'on-request',value:'on-request'}]},
  {prop:'discount',type:'bool',value:true,map:function(v){return v?'-40%':undefined}},
@@ -74,12 +75,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b
  {prop:'maxSpecs',type:'number',value:6,min:0,max:6},
  {prop:'ctaType',type:'enum',value:'cart',options:['cart','configure','quote']},
  {prop:'ctaVariant',type:'enum',value:'primary-subtle',options:['primary-subtle','primary','ghost','secondary']},
+ {prop:'hover',type:'enum',value:'lift+zoom+glow',map:function(v){return v?v.split('+'):[]},options:[{label:'none',value:''},{label:'lift',value:'lift'},{label:'zoom',value:'zoom'},{label:'glow',value:'glow'},{label:'lift+zoom+glow',value:'lift+zoom+glow'}]},
  {prop:'showImage',type:'bool',value:true},{prop:'compact',type:'bool',value:false}]})), V(h('b',null,'All variants'), h('div',{className:'cards'},
  V(h('span',null,h('b',null,'specVariant="icons"'),' · badges in-stock + hot · discount · ctaType="cart"'), h(N.ProductCard,{title:'Dell PowerEdge R6525 10SFF NVMe',badges:['in-stock','hot'],discount:'-40%',price:6560,oldPrice:11680,specs:SPECS})),
  V(h('span',null,h('b',null,'specVariant="text"'),' · ctaType="configure"'), h(N.ProductCard,{title:'Dell PowerEdge R6525 10SFF NVMe',badges:['in-stock','hot'],discount:'-40%',specVariant:'text',ctaType:'configure',price:6560,oldPrice:11680,specs:SPECS})),
  V(h('span',null,h('b',null,'maxSpecs={3}'),' · badges new · ctaVariant="primary"'), h(N.ProductCard,{title:'Dell PowerEdge R640',badges:['new'],maxSpecs:3,ctaVariant:'primary',price:560,oldPrice:680,specs:SPECS})),
  V(h('span',null,h('b',null,'compact'),' · preconfigured part · no image · text specs'), h(N.ProductCard,{compact:true,showImage:false,title:'DELL X520-DA2',badges:['in-stock','hot'],specVariant:'text',ctaType:'configure',price:560,oldPrice:680,specs:[{label:'MPN',text:'X520-DA2, Intel X520-DA2'},{label:'Form',text:'PCIe'},{label:'Interface',text:'SFP+'}]})),
- V(h('span',null,h('b',null,'no badges'),' · ctaType="quote" · ctaVariant="ghost"'), h(N.ProductCard,{title:'HPE ProLiant DL380 Gen10',badges:[],ctaType:'quote',ctaVariant:'ghost',price:'On request',pricePrefix:'',maxSpecs:4,specs:SPECS}))))));
+ V(h('span',null,h('b',null,'no badges'),' · ctaType="quote" · ctaVariant="ghost"'), h(N.ProductCard,{title:'HPE ProLiant DL380 Gen10',badges:[],ctaType:'quote',ctaVariant:'ghost',price:'On request',pricePrefix:'',maxSpecs:4,specs:SPECS}))), V(h('b',null,'Hover effects (hover over the cards)'), h('div',{className:'cards'},V(h('span',null,h('b',null,'default'),' · shadow-lg only'), h(N.ProductCard,{title:'Dell PowerEdge R640',image:IMG,badges:['in-stock'],maxSpecs:3,ctaType:'configure',price:510,specs:SPECS})),V(h('span',null,h('b',null,'hover={["lift"]}'),' · card rises 4px'), h(N.ProductCard,{hover:['lift'],title:'Dell PowerEdge R640',image:IMG,badges:['in-stock'],maxSpecs:3,ctaType:'configure',price:510,specs:SPECS})),V(h('span',null,h('b',null,'hover={["zoom"]}'),' · photo ×1.06'), h(N.ProductCard,{hover:['zoom'],title:'Dell PowerEdge R640',image:IMG,badges:['in-stock'],maxSpecs:3,ctaType:'configure',price:510,specs:SPECS})),V(h('span',null,h('b',null,'hover={["glow"]}'),' · light follows the cursor'), h(N.ProductCard,{hover:['glow'],title:'Dell PowerEdge R640',image:IMG,badges:['in-stock'],maxSpecs:3,ctaType:'configure',price:510,specs:SPECS})),V(h('span',null,h('b',null,'hover={["lift","zoom","glow"]}'),' · all three (Dell pillar page)'), h(N.ProductCard,{hover:['lift','zoom','glow'],title:'Dell PowerEdge R640',image:IMG,badges:['in-stock'],maxSpecs:3,ctaType:'configure',price:510,specs:SPECS})))))));
 </script>
 </body>
 </html>

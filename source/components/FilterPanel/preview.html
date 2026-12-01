@@ -67,9 +67,15 @@
 <script>
 var N = window.NSL, h = React.createElement;
 var G=[{title:'Brand',options:['DELL','Supermicro','HP'],selected:['DELL']},{title:'Type',options:['Tower','Rackmount']},{title:'Size',options:['1U','2U','4U','Tower']},{title:'RAM',options:['DDR3','DDR4'],selected:['DDR3']},{title:'Availability',options:['In store','Awaiting (Delivery)']}];
+var GA=[{title:'Brand',options:[{value:'DELL',label:'DELL',aside:'128'},{value:'Supermicro',label:'Supermicro',aside:'34'},{value:'HP',label:'HP',aside:'57'}],selected:['DELL']},{title:'Form factor',type:'radio',options:[{value:'any',label:'Any',aside:'219'},{value:'rack',label:'Rackmount',aside:'176'},{value:'tower',label:'Tower',aside:'43'}],selected:'any'},{title:'Size',open:false,options:[{value:'1U',label:'1U',aside:'61'},{value:'2U',label:'2U',aside:'98'},{value:'4U',label:'4U',aside:'17'}]},{title:'Availability',options:[{value:'store',label:'In store',aside:'190'},{value:'await',label:'Awaiting (Delivery)',aside:'29'}]}];
+function Box(el){ return h('div',{style:{width:300}},el); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div',null,
- V(h('b',null,'Playground'), h(Playground,{name:'FilterPanel',component:N.FilterPanel,base:{price:[0,20000],groups:G},controls:[{prop:'size',type:'enum',value:'md',options:['md','sm']}]})),
- V(h('b',null,'All variants'), h('div',{className:'g'}, V('size="md"', h(N.FilterPanel,{price:[0,20000],groups:G})), V('size="sm"', h(N.FilterPanel,{size:'sm',price:[0,20000],groups:G}))))));
+ V(h('b',null,'Playground'), h(Playground,{name:'FilterPanel',component:N.FilterPanel,base:{price:[0,20000]},wrap:Box,controls:[{prop:'size',type:'enum',value:'md',options:['md','sm']},{prop:'collapsible',type:'bool',value:true},{prop:'groups',label:'aside',type:'bool',value:true,map:function(v){return v?GA:G;}}]})),
+ V(h('b',null,'All variants'), h('div',{className:'g'},
+  V('size="md"', Box(h(N.FilterPanel,{price:[0,20000],groups:G}))),
+  V('size="sm"', Box(h(N.FilterPanel,{size:'sm',price:[0,20000],groups:G}))),
+  V('collapsible · aside · radio group', Box(h(N.FilterPanel,{collapsible:true,price:[0,20000],groups:GA}))),
+  V('collapsible · size="sm"', Box(h(N.FilterPanel,{collapsible:true,size:'sm',price:[0,20000],groups:GA,onApply:false})))))));
 </script>
 </body>
 </html>
