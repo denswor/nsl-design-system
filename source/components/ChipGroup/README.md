@@ -8,3 +8,4 @@ A labelled set of selectable pills for picking one or several short options in a
 - Use ButtonGroup (segmented) only to switch a view in place; a form answer is a ChipGroup.
 - `fullWidth` stretches the chips to share one row: two or three options side by side on mobile.
 - The group is a `<fieldset>` with the label as `<legend>`; each chip is a button with `aria-pressed`.
+- `clearable`: an active chip shows an x on the right (and reads "Remove filter …") instead of the check. Used for quick filters in the configurator.

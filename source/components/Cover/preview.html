@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NSL Design System</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-default); color:var(--text-primary); font-family:var(--font-mono); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--brand-default); }
+  .blue { fill:var(--secondary-500); }
+  .ink { fill:var(--neutral-700); }
+  .tint { fill:var(--primary-50); }
+  .ok { fill:var(--status-success); }
+  .blk { rx:var(--radius-xs); }
+  .dot { fill:var(--bg-default); }
+  .led { fill:var(--status-success); }
+  .words { position:absolute; left:var(--space-24); bottom:var(--space-24); max-width:440px; }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:600; letter-spacing:-0.02em; color:var(--text-primary); }
+  .tag { margin:var(--space-12) 0 0 2px; font-family:var(--font-sans); font-size:14px; line-height:20px; color:var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand-default 96×248 bled off the top (the one CTA color, tallest) · neutral-700 ink 248×208 bleeding off the right (the navy text color, largest field) · secondary-500 96×96 (price blue) · primary-50 tint 96×88 · status-success 24×8 once (in stock)
+  arrangement a rack: one tall slab with satellites, bottoms aligned space-24 above the edge, gutters space-16, like units stacked in a server rack
+  pattern     dot grid at space-16 pitch cut into the ink block in bg-default, from "technical, dense, Mono, 4px steps": drive-bay rows; one dot per row lit status-success
+  scales      sides in space-8 multiples; gutters space-16; pitch space-16; corners radius-xs (2px, the product card corner)
+-->
+<rect class="brand blk" x="16" y="-8" width="96" height="272" rx="2"/>
+<rect class="tint blk" x="128" y="176" width="96" height="88" rx="2"/>
+<rect class="blue blk" x="128" y="64" width="96" height="96" rx="2"/>
+<rect class="ok" x="128" y="40" width="24" height="8" rx="2"/>
+<rect class="ink blk" x="240" y="56" width="256" height="208" rx="2"/>
+<g class="dot">
+<circle cx="264" cy="80" r="2"/><circle cx="280" cy="80" r="2"/><circle cx="296" cy="80" r="2"/><circle cx="312" cy="80" r="2"/><circle cx="328" cy="80" r="2"/><circle cx="344" cy="80" r="2"/><circle cx="360" cy="80" r="2"/><circle cx="376" cy="80" r="2"/><circle cx="392" cy="80" r="2"/><circle cx="408" cy="80" r="2"/>
+<circle cx="264" cy="112" r="2"/><circle cx="280" cy="112" r="2"/><circle cx="296" cy="112" r="2"/><circle cx="312" cy="112" r="2"/><circle cx="328" cy="112" r="2"/><circle cx="344" cy="112" r="2"/><circle cx="360" cy="112" r="2"/><circle cx="376" cy="112" r="2"/>
+<circle cx="264" cy="144" r="2"/><circle cx="280" cy="144" r="2"/><circle cx="296" cy="144" r="2"/><circle cx="312" cy="144" r="2"/><circle cx="328" cy="144" r="2"/><circle cx="344" cy="144" r="2"/><circle cx="360" cy="144" r="2"/><circle cx="376" cy="144" r="2"/><circle cx="392" cy="144" r="2"/><circle cx="408" cy="144" r="2"/><circle cx="424" cy="144" r="2"/>
+<circle cx="264" cy="176" r="2"/><circle cx="280" cy="176" r="2"/><circle cx="296" cy="176" r="2"/><circle cx="312" cy="176" r="2"/><circle cx="328" cy="176" r="2"/><circle cx="344" cy="176" r="2"/>
+<circle cx="264" cy="208" r="2"/><circle cx="280" cy="208" r="2"/><circle cx="296" cy="208" r="2"/><circle cx="312" cy="208" r="2"/><circle cx="328" cy="208" r="2"/><circle cx="344" cy="208" r="2"/><circle cx="360" cy="208" r="2"/><circle cx="376" cy="208" r="2"/><circle cx="392" cy="208" r="2"/>
+<circle cx="264" cy="240" r="2"/><circle cx="280" cy="240" r="2"/><circle cx="296" cy="240" r="2"/><circle cx="312" cy="240" r="2"/>
+</g>
+<g class="led"><circle cx="456" cy="80" r="3"/><circle cx="456" cy="144" r="3"/><circle cx="456" cy="208" r="3"/></g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">NSL Design<br>System</h1>
+<p class="tag">Server hardware, specced line by line. One action per screen.</p>
+</div>
+</div>
+</body>
+</html>
