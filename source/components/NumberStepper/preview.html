@@ -1,8 +1,8 @@
-<!-- @dsCard group="Forms" height=364 -->
+<!-- @dsCard group="Forms" height=1500 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>NumberStepper</title>
-<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.g{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:20px}.dark{display:inline-flex;padding:8px 12px;background:var(--brand-default);color:var(--text-on-brand);border-radius:4px}</style>
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.g{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:20px}.dark{display:inline-flex;padding:8px 12px;background:var(--brand-default);color:var(--text-on-brand);border-radius:4px}.kbd{font:400 12px/18px var(--font-sans);color:var(--text-secondary);margin:0;padding-left:18px}.kbd b{color:var(--text-primary);font-weight:600}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -65,8 +65,35 @@
 
 </script>
 <script>
-var N = window.NSL, h = React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b',null,'Playground'), h(Playground,{name:'NumberStepper',component:N.NumberStepper,base:{defaultValue:2},controls:[{prop:'compact',type:'bool',value:false},{prop:'disabled',type:'bool',value:false},{prop:'max',type:'number',value:10,min:1,max:99}]})), V(h('b',null,'All variants'), h('div',{className:'g'}, V('default', h(N.NumberStepper,{defaultValue:2,min:1})), V('disabled', h(N.NumberStepper,{defaultValue:0,disabled:true})), V('compact · inside ConfiguratorRow', h('span',{className:'dark'}, h(N.NumberStepper,{compact:true,defaultValue:14}))), V('compact · at min (minus 50% opacity)', h('span',{className:'dark'}, h(N.NumberStepper,{compact:true,defaultValue:1,min:1})))))));
+var N = window.NSL, h = React.createElement, useState = React.useState;
+function Live(p) { var s = useState(p.v); return h('div', { className: 'row' }, h(N.NumberStepper, Object.assign({ value: s[0], onChange: s[1] }, p.props)), h('span', { style: { font: '400 12px/16px var(--font-mono)', color: 'var(--text-secondary)' } }, 'value: ' + s[0])); }
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  V(h('b', null, 'Playground'), h(Playground, { name: 'NumberStepper', component: N.NumberStepper, base: { defaultValue: 2, min: 1, maxHint: 'All drive bays are occupied.' }, controls: [
+    { prop: 'size', type: 'enum', value: 'sm', options: ['sm', 'md', 'lg', 'auto'] }, { prop: 'max', type: 'number', value: 10, min: 1, max: 99 }, { prop: 'disabled', type: 'bool', value: false }, { prop: 'invalid', type: 'bool', value: false }] })),
+  V(h('b', null, 'Sizes'), h('div', { className: 'g' },
+    V('sm · 32px · desktop rows (buttons 32, field 40, icons 16, digits 14)', h(N.NumberStepper, { size: 'sm', defaultValue: 16, min: 1 })),
+    V('md · 40px · default', h(N.NumberStepper, { defaultValue: 16, min: 1 })),
+    V('lg · 36px · touch / phone rows (buttons 40, field 44, digits 13)', h(N.NumberStepper, { size: 'lg', defaultValue: 16, min: 1 })),
+    V('auto · sm, lg on coarse pointers', h(N.NumberStepper, { size: 'auto', defaultValue: 16, min: 1 })))),
+  V(h('b', null, 'States'), h('div', { className: 'g' },
+    V('min reached · minus disabled', h(N.NumberStepper, { size: 'sm', defaultValue: 1, min: 1 })),
+    V('max reached · plus explains (hover, focus or tap it)', h(N.NumberStepper, { size: 'sm', defaultValue: 12, min: 1, max: 12, maxHint: 'All drive bays are occupied.' })),
+    V('max reached · no hint · plain disabled', h(N.NumberStepper, { size: 'sm', defaultValue: 9, min: 1, max: 9 })),
+    V('disabled', h(N.NumberStepper, { size: 'sm', defaultValue: 2, disabled: true })),
+    V('invalid (type 40 into a max-12 field to see it live)', h(N.NumberStepper, { size: 'sm', defaultValue: 4, invalid: true })))),
+  V(h('b', null, 'Manual input · try it'), h('div', { className: 'g' },
+    V('drives · 1–28', h(Live, { v: 4, props: { size: 'sm', min: 1, max: 28, maxHint: 'All drive bays are occupied.', itemLabel: 'HDD 4TB SAS' } })),
+    V('memory · 1–16 · lg', h(Live, { v: 8, props: { size: 'lg', min: 1, max: 16, maxHint: 'All 16 memory slots are occupied.', itemLabel: '64GB DDR5 RDIMM' } })))),
+  V(h('b', null, 'Keyboard and input rules'), h('ul', { className: 'kbd' },
+    h('li', null, h('b', null, 'Tab'), ' minus → field → plus. A limit button stays focusable only when it has a hint (aria-disabled), otherwise it is skipped.'),
+    h('li', null, h('b', null, 'Focus'), ' selects the value, so typing replaces it. Digits only: paste "12 pcs" gives 12. Numeric keypad on phones (inputmode numeric).'),
+    h('li', null, h('b', null, 'ArrowUp / ArrowDown'), ' step by 1. ', h('b', null, 'Enter'), ' commits. ', h('b', null, 'Escape'), ' reverts. ', h('b', null, 'Blur'), ' commits; an empty field goes back to the last value.'),
+    h('li', null, 'While typing, an empty or out-of-range value is allowed and shows as invalid; on commit it is clamped to min…max and the limit hint shows. No browser spinners, the wheel never changes the value.'),
+    h('li', null, 'Client-side only. A production backend must re-check quantity, stock, compatibility and price.'))),
+  V(h('b', null, 'Inside ConfiguratorRow'), h('div', { style: { maxWidth: 680 } },
+    h(N.ConfiguratorRow, { label: 'HDD 4TB SAS 7.2K 3.5" 12Gb/s with Tray caddy', price: 120, defaultSelected: true, defaultQuantity: 12, max: 12, maxHint: 'All drive bays are occupied.' }),
+    h(N.ConfiguratorRow, { label: 'Broadcom 57404 (2 x 25Gb SFP28) PCIe', price: 50, defaultSelected: true, defaultQuantity: 3, max: 3, maxHint: 'All available PCI slots are occupied.' }))),
+  V(h('b', null, 'Legacy · compact (20px inline, kept for old callers)'), h('span', { style: { display: 'inline-flex', padding: 8, background: 'var(--brand-default)', color: '#fff', borderRadius: 4 } }, h(N.NumberStepper, { compact: true, defaultValue: 14 })))));
 </script>
 </body>
 </html>

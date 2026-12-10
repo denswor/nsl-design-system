@@ -1,0 +1,17 @@
+<!-- @dsCard group="Display" height=470 subtitle="bay map + legend" -->
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.c{display:flex;flex-direction:column;gap:8px}.l{font:600 13px/18px var(--font-mono)}.s{display:flex;align-items:center;gap:12px;margin-top:20px}</style>
+<div id="root"></div>
+<script>
+var N = window.NSL, h = React.createElement;
+var CAGES = [
+  ['R760 24SFF', { groups: [[8, 'sas'], [8, 'sas'], [8, 'sas']] }],
+  ['R760 16SFF (8× NVMe)', { groups: [[8, 'sas'], [8, 'nvme'], [8, 'blank']] }],
+  ['R760 24SFF (4× NVMe)', { groups: [[8, 'sas'], [8, 'sas'], [8, 'sas', 4]] }],
+  ['R760 8SFF universal', { groups: [[8, 'universal'], [8, 'blank'], [8, 'blank']] }],
+  ['R760 12LFF', { lff: 12 }],
+  ['R760 24 NVMe', { groups: [[8, 'nvme'], [8, 'nvme'], [8, 'nvme']] }]
+];
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  h('div', { className: 'g' }, CAGES.map(function (c) { return h('div', { key: c[0], className: 'c' }, h('span', { className: 'l' }, c[0]), h(N.DriveBays, Object.assign({ label: c[0] + ', front view' }, c[1])), h(N.DriveBaysLegend, c[1])); })),
+  h('div', { className: 's' }, h(N.DriveBays, { groups: [[8, 'sas'], [8, 'nvme'], [8, 'blank']], width: 120 }), h(N.DriveBays, { groups: [[8, 'sas'], [8, 'nvme'], [8, 'blank']], width: 130, style: { height: 26, width: 'auto' } }), h('span', { className: 'l' }, 'small sizes: card (120px), cage strip (26px high)'))));
+</script>

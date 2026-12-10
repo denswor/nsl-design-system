@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=420 subtitle="md / sm, values / count" -->
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:24px}.l{font:400 11px/16px var(--font-mono);color:var(--text-secondary);margin-bottom:6px}</style>
+<div id="root"></div>
+<script>
+var N = window.NSL, h = React.createElement;
+var GEN = [{ value: '13G', label: '13G', count: 14 }, { value: '14G', label: '14G', count: 22 }, { value: '15G', label: '15G', count: 16 }, { value: '16G', label: '16G', count: 16 }];
+var DRV = [{ value: 'SFF', label: 'SFF', count: 52 }, { value: 'LFF', label: 'LFF', count: 31 }, { value: 'NVMe', label: 'NVMe', count: 0 }];
+function Demo() {
+  return h('div', null,
+    h('div', { className: 'l' }, 'md · display="values"'),
+    h('div', { className: 'row' }, h(N.FilterSelect, { label: 'Generation', options: GEN, defaultValue: ['15G', '16G'] }), h(N.FilterSelect, { label: 'Drives', options: DRV })),
+    h('div', { className: 'l' }, 'sm · display="count" (picked values in the tooltip)'),
+    h('div', { className: 'row' }, h(N.FilterSelect, { size: 'sm', display: 'count', label: 'Generation', options: GEN, defaultValue: ['15G', '16G'] }), h(N.FilterSelect, { size: 'sm', display: 'count', label: 'Drives', options: DRV, defaultOpen: true })));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

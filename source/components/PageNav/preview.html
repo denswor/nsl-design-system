@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=300 width=1160 subtitle="inline demo" -->
+<style>body{margin:0;padding:16px;background:var(--bg-subtle);color:var(--text-primary);font-family:var(--font-sans)}.l{font:400 11px/16px var(--font-mono);color:var(--text-secondary);margin:16px 0 6px}.p{display:flex;align-items:baseline;gap:6px}.p b{font:700 16px/20px var(--font-mono);color:var(--secondary-500)}</style>
+<div id="root"></div>
+<script>
+var N = window.NSL, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  h('div', { className: 'l' }, 'Pillar page: sections + back to top'),
+  h(N.PageNav, { inline: true, container: false, backToTop: true, active: 'guide', items: [{ id: 'models', label: 'Models' }, { id: 'guide', label: 'How to choose' }, { id: 'shop', label: 'Shop by requirements' }, { id: 'why', label: 'Why buy refurbished' }, { id: 'faq', label: 'FAQ' }] }),
+  h('div', { className: 'l' }, 'Model page: title, count, price on the right'),
+  h(N.PageNav, { inline: true, container: false, title: 'PowerEdge R760', active: 'chassis', items: [{ id: 'overview', label: 'Overview' }, { id: 'chassis', label: 'Chassis', count: 10 }, { id: 'specs', label: 'Tech specs' }, { id: 'reviews', label: 'Reviews' }],
+    aside: h('span', { className: 'p' }, 'Chassis from', h('b', null, '$7,299')) })));
+</script>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Display" height=640 width=1160 subtitle="Pillar t2 anatomy" -->
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}</style>
+<div id="root"></div>
+<script>
+var N = window.NSL, h = React.createElement;
+function bays(list) { return h('div', { className: 'nsl-cmp__chips' }, list.map(function (b) { return h(N.Tag, { key: b[0], size: 'sm', variant: 'outline', color: b[1] ? 'secondary' : 'neutral' }, b[0]); })); }
+function act(label) { return h(N.Button, { variant: 'primary-subtle', size: 'md' }, label || 'Choose chassis'); }
+var cols = ['Model', 'Max RAM', 'Drive bays', { label: 'Status' }, { label: 'From', align: 'right' }, { label: 'Choose chassis', action: true }];
+var groups = [
+  { label: '16th Generation · DDR5, PCIe 5.0', rows: [
+    [h(N.CompareName, { name: 'Dell PowerEdge R760', href: '#', meta: '2U · Xeon Scalable · 2 CPUs' }), 'Up to 8TB', bays([['16 / 24 SFF'], ['12 LFF'], ['8 / 16 / 24 NVMe', 1]]), h(N.ProductBadge, { type: 'in-stock' }), h(N.ComparePrice, { value: '$7,299', old: '$7,599' }), act()],
+    [h(N.CompareName, { name: 'Dell PowerEdge R660', href: '#', meta: '1U · Xeon Scalable · 2 CPUs' }), 'Up to 8TB', bays([['8 / 10 SFF'], ['8 / 10 NVMe', 1]]), '—', h(N.ComparePrice, { value: '$8,499' }), act()]] },
+  { label: '15th Generation · PCIe 4.0, DDR4-3200', rows: [
+    [h(N.CompareName, { name: 'Dell PowerEdge R750', href: '#', meta: '2U · Xeon Scalable · 2 CPUs' }), 'Up to 8TB', bays([['8 / 16 / 24 SFF'], ['12 LFF'], ['24 NVMe', 1]]), h(N.ProductBadge, { type: 'on-request' }), h(N.ComparePrice, {}), act('Request a quote')]] }
+];
+ReactDOM.createRoot(document.getElementById('root')).render(h(N.CompareTable, { columns: cols, groups: groups, sticky: false,
+  legend: [h(N.Tag, { key: 't', size: 'sm', variant: 'outline', color: 'secondary' }, 'NVMe'), h('span', { key: 's' }, 'NVMe-capable layout')] }));
+</script>

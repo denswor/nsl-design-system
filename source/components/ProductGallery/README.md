@@ -1,7 +1,11 @@
 # ProductGallery
 
-Main product image with a thumbnail strip.
+The product photo carousel: one component and one behaviour on every page (model page hero, configurator, pillar pages).
 
-- Props: `images` (URLs; `null` shows a placeholder), `ratio`, `mobile` (smaller thumbs), `alt`.
-- Prev / next arrows on the main image and a "2 / 5" counter make it obvious which way the slides go (`arrows={false}`, `counter={false}` hide them). Arrows wrap around.
-- Slides without a photo get a different placeholder icon each (`placeholderIcons`, default server, hard-drive, cpu, layers, grid…), so the thumbs are distinguishable. The active thumb has a brand border and tint.
+- Props: `images` (URLs, `{src, alt?, label?}` objects, or `null` for a placeholder), `ratio` (`4:3` default, `16:9`, `2.35:1`, any CSS ratio), `indicator` = `thumbs` (default) | `dots` | `none`, `counter` (default true), `arrows` (default true), `zoom` (lightbox; on by default when there are real photos), `inset` (air around the photo, CSS padding, default `6% 9%` with photos), `controls` = `hover` (default) | `always`, `title` (lightbox header and aria-label), `index` / `defaultIndex` / `onChange`, `mobile` (smaller thumbs and buttons), `alt`.
+- Put the bezel (front) shot first. With photos the frame has no grey background; the photo fills about 80% of the frame so neighbouring columns get air.
+- Changing slides: the track slides like a swipe, with a slight overshoot (`cubic-bezier(.3, 1.25, .5, 1)`, 520 ms). Drag with the mouse, swipe on touch, or ←/→ when the carousel has focus. At the first and last slide a drag resists; the arrows wrap around.
+- Controls on hover: arrows slide in from outside the left and right edges, the corner ones come out of their corner at 45°: the zoom button from the top right, the "1 / 3" counter from the bottom right. On touch screens and with `controls="always"` they stay visible. Dots (`indicator="dots"`) are always visible inside the frame's bottom padding.
+- Hovering the main frame zooms the photo slightly (`scale(1.02)`, as on the model page). Click the photo, the zoom button, or Enter opens the Lightbox: full-screen view on white (most photos are cut out or shot on white), arrows, thumbnails, Esc closes, focus returns to the carousel. The lightbox header carries the NSL logo top left, then the title and "1 / 3" after a hairline divider; under 720px the title is hidden and only the counter stays. From 1024px the logo is 56px at the site header's spot (Lisa 12-10); on phones the logo is 32px and the "1 / 3" counter moves between the bottom arrows.
+- Reduced motion: no slide, zoom or slide-in movement; controls just fade.
+- `Lightbox` is exported too (`items`, `index`, `onChange`, `onClose`, `title`, `logo` default true) for photos outside a carousel.

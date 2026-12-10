@@ -1,12 +1,13 @@
 # ConfiguratorRow
 
-One selectable option in the server configurator: selector, name, info, tag, quantity, prices.
+One selectable option in the server configurator: selector, name, info, tags, quantity, price.
 
-- Props: `label`, `selector` = `checkbox` | `radio`, `name` (radio group), `selected` / `defaultSelected`, `onSelect`, `info` (tooltip text), `tag` ("SALE"), `price`, `oldPrice`, `unit`, `quantity` / `defaultQuantity`, `onQuantityChange`, `stepper` (`false` hides it), `error` (incompatible choice: red tint, warning icon with a tooltip — on desktop to the left of the stepper, in the `mobile` layout right after "pcs.", so the stepper never moves from row to row; pass a string for the reason, or `errorText`), `mobile` (phone layout, see below).
-- Selected row fills with `brand-default`: this is state, not a second CTA.
-
-- On the selected row the tag turns white with brand text so it doesn't merge with the fill; on an error row it turns red.
-- The whole row is the hit area: clicking anywhere on it (empty space, price) selects a radio row or toggles a checkbox row. The stepper, tooltips and links inside keep their own clicks. Hover tints the row with `brand-subtle` (a selected row steps to `brand-hover`), so it's clear before the click what will be picked.
-- The price column has a minimum width of 6ch (fits "$9,999") with tabular figures, so steppers line up from row to row whatever the price. Rows with an old price still shift by its width.
-- `mobile`: a row without a quantity stays on one line, the name wraps and the price keeps to the right. When the stepper shows (selected, `stepper` not `false`), the stepper and price move to a second line: the stepper lines up under the name, the price stays on the right.
-- Option name: 14/20 on desktop, 12/16 in the `mobile` layout.
+- Props: `label`, `selector` = `checkbox` | `radio`, `name`, `selected` / `defaultSelected`, `onSelect`, `info` (tooltip), `tag` (small legacy pill: "Included"), `meta` (slot under the name, e.g. `<Tag color="secondary" variant="text" iconLeft="zap">Fast deployment</Tag>`), `description` (secondary line under the name, for a future name + specs split), `price`, `oldPrice`, `unit` (default "/ ea."; `''` hides it), `quantity` / `defaultQuantity`, `onQuantityChange`, `stepper` (`false` hides it), `min` (default 1), `max`, `maxHint`, `stepperSize`, `error`, `warning`, `incompatible`, `disabled`, `mobile`.
+- Selected: `brand-subtle` background, 1px `border-brand` outline as an inset shadow (takes no space), `radius-sm`. Text and price stay dark; the checked radio / checkbox stays the primary state indicator, the tint only supports it.
+- Smart dividers: rows sit 4px apart; a 1px `border-default` hairline is drawn in that gap only between two plain rows. Next to a selected, warning or error row there is no line, so an outline never meets a divider, and since the line lives in the gap, hiding it shifts nothing. Plain rows have no radius. Works through filtering and "Show all" because it is pure CSS (`:has(+ …)`); the last row of a group has no line.
+- States, lowest to highest: default, hover (`bg-subtle`), incompatible (muted name + info icon with the reason), selected, warning (amber tint + `status-warning` outline), error (red tint + `status-error` outline, red checkbox), focus-visible (2px `brand-focused` inset ring), disabled (greyed, not clickable). Selected + warning / error keep the checked control and take the warning / error frame. Warning, error and incompatible reasons sit in a focusable icon with a tooltip.
+- Name: wraps naturally (no ellipsis, no line clamp); the control sits on the first text line; the info icon and tag are glued to the last word, so they never drop to a line of their own.
+- The whole row is the hit area (click on empty space or price selects / toggles). The stepper, tooltips, popovers and links inside keep their own clicks and never toggle the row.
+- Desktop: control | name | stepper (`auto`: 32px, 36px on touch screens) | price. The price column is 6ch with tabular figures, so steppers line up.
+- `mobile`: inner padding 8px. A row without a quantity stays control | name | price (price at the top right). When selected with a stepper, the 36px stepper goes under the name and the price moves to that second line, right-aligned. No "pcs.": the price keeps "/ ea." so it reads as a unit price. The page sets the outer inset (the configurator uses 8px so the control lines up with 16px headings).
+- Option name: 14/20 on desktop, 12/16 in the `mobile` layout (unchanged).

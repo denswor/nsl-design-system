@@ -1,4 +1,4 @@
-<!-- @dsCard group="Media" height=760 -->
+<!-- @dsCard group="Media" height=980 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ProductGallery</title>
@@ -66,7 +66,17 @@
 </script>
 <script>
 var N = window.NSL, h = React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'g'}, V('desktop · arrows, counter, an icon per slide', h('div',{style:{width:420}}, h(N.ProductGallery,{}))), V('mobile', h('div',{style:{width:280}}, h(N.ProductGallery,{mobile:true}))), V('arrows={false} counter={false}', h('div',{style:{width:280}}, h(N.ProductGallery,{mobile:true,arrows:false,counter:false})))));
+var PHOTOS = [{src:'/_blob/86c3f72eff2a8292839840c96dd312a0',alt:'Dell PowerEdge R760, front with bezel',label:'Front with bezel'},{src:'/_blob/f53dbea59956f11de2c7db0888381ba9',alt:'Dell PowerEdge R760, front three-quarter view',label:'Three-quarter view'},{src:'/_blob/1b2d7f7308153c8ce799a22404a2a4ce',alt:'Dell PowerEdge R760, rear',label:'Rear'}];
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'col'},
+  V(h('b',null,'Playground · hover the photo, drag or swipe it, press ←/→, click to zoom'), h(Playground,{name:'ProductGallery',component:N.ProductGallery,base:{images:PHOTOS,title:'Dell PowerEdge R760'},wrap:function(el){return h('div',{style:{width:560,maxWidth:'100%'}},el);},controls:[
+    {prop:'indicator',type:'enum',value:'thumbs',options:['thumbs','dots','none'],omit:'thumbs'},
+    {prop:'ratio',type:'enum',value:'16:9',options:['4:3','16:9','2.35:1']},
+    {prop:'controls',label:'controls',type:'enum',value:'hover',options:['hover','always'],omit:'hover'},
+    {prop:'inset',label:'air',type:'enum',value:'6% 9%',options:['0','6% 9%','10% 14%'],omit:'6% 9%'}]})),
+  V(h('b',null,'All variants'), h('div',{className:'g'},
+    V('model page hero · 2.35:1 · dots', h('div',{style:{width:480}}, h(N.ProductGallery,{images:PHOTOS,ratio:'2.35:1',indicator:'dots',counter:false,title:'Dell PowerEdge R760'}))),
+    V('mobile · thumbs', h('div',{style:{width:300}}, h(N.ProductGallery,{images:PHOTOS,mobile:true,title:'Dell PowerEdge R760'}))),
+    V('no photos yet · placeholder icon per slide', h('div',{style:{width:300}}, h(N.ProductGallery,{mobile:true})))))));
 </script>
 </body>
 </html>

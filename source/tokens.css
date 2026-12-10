@@ -162,6 +162,10 @@
   --tag-error-text: var(--red-700); /* Tag/badge/notification: error text. */
   --tag-info-subtle-bg: var(--secondary-200); /* Tag/badge/notification: info subtle bg. */
   --tag-info-text: var(--secondary-600); /* Tag/badge/notification: info text. */
+  --note-info-bg: var(--secondary-50); /* Notification info background, paler than tag-info-subtle-bg. */
+  --note-info-border: var(--secondary-100); /* Notification info hairline. */
+  --note-success-bg: var(--green-50); /* Notification success background. */
+  --note-success-border: var(--green-100); /* Notification success hairline. */
   --tag-new-subtle-bg: var(--secondary-200); /* Tag/badge/notification: new subtle bg. */
   --tag-new-text: var(--secondary-600); /* Tag/badge/notification: new text. */
   --overlay-scrim: var(--black-alpha-50); /* Modal backdrop. */
@@ -172,8 +176,6 @@
   --icon-hover: var(--brand-hover); /* Standalone icon: hover. */
   --icon-disabled: var(--neutral-100); /* Standalone icon: disabled. */
   --rating-star: var(--amber-400); /* Filled star in StarRating. */
-  --layout-grid-fill: #cb1c6814; /* LayoutGrid overlay: column fill. Design aid only, never in production UI. */
-  --layout-grid-line: #cb1c6852; /* LayoutGrid overlay: column edges. */
   --on-surface-primary: var(--label-default); /* Surface-aware text: strong. Resolves to text-primary on light surfaces and white on dark/gradient ones (.nsl-on-dark). */
   --on-dark-primary: var(--white-alpha-100); /* Dark-surface value of on-surface-primary (Surface=Dark in Figma). Applied automatically inside .nsl-on-dark. */
   --on-surface-secondary: var(--label-default); /* Surface-aware text: medium (breadcrumb links, nav meta). */
@@ -182,6 +184,8 @@
   --on-dark-tertiary: var(--white-alpha-50); /* Dark-surface value of on-surface-tertiary (Surface=Dark in Figma). Applied automatically inside .nsl-on-dark. */
   --nav-text-default: var(--on-surface-primary); /* Top-nav item text, surface-aware. */
   --nav-text-active: var(--on-surface-primary); /* Active top-nav item text (bold weight carries the state). */
+  --layout-grid-fill: #cb1c6814; /* LayoutGrid overlay: column fill. Design aid only, never in production UI. */
+  --layout-grid-line: #cb1c6852; /* LayoutGrid overlay: column edges. */
   --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05); /* Number stepper, subtle lift. */
   --shadow-md: 0 4px 6px 0 rgba(0,0,0,0.07), 0 2px 4px 0 rgba(0,0,0,0.05), 0 -1px 4px 0 rgba(0,0,0,0.05); /* Product card, model card, cart dropdown. */
   --shadow-lg: 0 10px 15px 0 rgba(0,0,0,0.10), 0 4px 6px 0 rgba(0,0,0,0.05), 0 -1px 4px 0 rgba(0,0,0,0.05); /* Hovered cards, menus, dropdown panels. */
@@ -286,6 +290,10 @@
   --tag-error-text: var(--red-700);
   --tag-info-subtle-bg: var(--secondary-200);
   --tag-info-text: var(--secondary-600);
+  --note-info-bg: var(--secondary-50);
+  --note-info-border: var(--secondary-100);
+  --note-success-bg: var(--green-50);
+  --note-success-border: var(--green-100);
   --tag-new-subtle-bg: var(--secondary-200);
   --tag-new-text: var(--secondary-600);
   --overlay-scrim: var(--black-alpha-50);
@@ -547,261 +555,72 @@
   letter-spacing: 0;
 }
 @font-face {
-  font-family: "IBMPlex Mono";
+  font-family: "IBM Plex Mono";
   src: url("fonts/IBMPlexMono-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Mono Bold Italic";
-  src: url("../_blob/1faec2aebbce4a52c10a112390b041d7") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/1d057744f32bf984e84ad17dd52da705") format("truetype");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono Extra Light Italic";
-  src: url("../_blob/f71a30b320f7bad8bdf7340450f09921") format("truetype");
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/1feaba67c198356ac1fe086452475ec4") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/eaf53c7ed6d361324419cb717060a812") format("truetype");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Mono Light Italic";
-  src: url("../_blob/4f8299ef01f15486c2ad99be012e8e3e") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/4804c3b734fc9df17fff78ca004b91e0") format("truetype");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Mono Medium Italic";
-  src: url("../_blob/19d502991db69cc46446d6928f742420") format("truetype");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/088f4807c498f78fe0a4736369741f47") format("truetype");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/edde7bfa427d86d0f2ac95ae64f707f5") format("truetype");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Mono Semi Bold Italic";
-  src: url("../_blob/545d7b930cae2cfe938add306b50192d") format("truetype");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono";
-  src: url("../_blob/2651bde47fbce6f282680dd016560e86") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Mono Thin Italic";
-  src: url("../_blob/c27cf6c9b361f36d9951b1da19cae8d1") format("truetype");
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/6a53ce1638ed2791aeb07315f9f6d8ed") format("truetype");
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/365c1382d701403fe1e8c1c6eacf17a6") format("truetype");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/e38d7fe04a19d38b10433f1ea0849d1e") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/72d4631cc41b657c42e1b30ebacbfe28") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/6ce87812aa0f2b0cbe197133687ae27d") format("truetype");
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/035110da869e745c9d3d1e55360b23d5") format("truetype");
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/50e66bc003ee2996a26bbade0f085b87") format("truetype");
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBMPlex Sans Condensed";
-  src: url("../_blob/7119abc9d50f523f94fa65598ce5067a") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/ee753e68157b44eaeedb87fc775c8a03") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Bold Italic";
-  src: url("../_blob/f87fa1a3b78cdd6faf3873168216d7f6") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/645602947513d1320e75a18e4804ae7d") format("truetype");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Extra Light Italic";
-  src: url("../_blob/229dfaabbdf85b9bc83c7ba0b4498710") format("truetype");
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/191692a7494abca8e263c21220a970e2") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/ada08fb2791546aa3d11921415766c2b") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Light Italic";
-  src: url("../_blob/a3671b62003c03542c0b56de5458adf0") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/2e0eec487e5d5aacfa56ecca76e89b9e") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Medium Italic";
-  src: url("../_blob/fd3ffbd8531c8b739bd087533a99e46d") format("truetype");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/4564132fe0fe85bbe176233e47a0d791") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/501d5691001931651d61e738dc17a5ef") format("truetype");
+  font-family: "IBM Plex Sans Condensed";
+  src: url("fonts/IBMPlexSans_Condensed-SemiBold.ttf") format("truetype");
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Semi Bold Italic";
-  src: url("../_blob/f013b7e812f108bf3d2f9ebfb8cb8f0f") format("truetype");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/b0cd1c43d201aa3ded9085011f0032fc") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans Thin Italic";
-  src: url("../_blob/6c349bdda12a4910d297c566d93934a6") format("truetype");
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBMPlex Sans";
-  src: url("../_blob/ee753e68157b44eaeedb87fc775c8a03") format("truetype");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

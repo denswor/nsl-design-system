@@ -1,8 +1,8 @@
-<!-- @dsCard group="Commerce" height=1180 -->
+<!-- @dsCard group="Commerce" height=2600 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ConfiguratorRow</title>
-<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.g{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:14px}</style>
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.g{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:14px}.list{display:flex;flex-direction:column}.cap{font:600 12px/16px var(--font-mono);color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;margin:8px 0}.ph{border:1px dashed var(--border-default);padding:16px 8px;box-sizing:border-box}.ph>.cap{margin:0 8px 8px}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -65,19 +65,77 @@
 
 </script>
 <script>
-var N = window.NSL, h = React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b',null,'Playground'), h(Playground,{name:'ConfiguratorRow',component:N.ConfiguratorRow,base:{label:'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy',info:'Tray caddy included.',price:4884,oldPrice:5200},wrap:function(e){return h('div',{style:{width:'100%',maxWidth:680}},e)},controls:[
- {prop:'selector',type:'enum',value:'checkbox',options:['checkbox','radio']},{prop:'selected',type:'bool',value:true},{prop:'error',type:'bool',value:false},{prop:'tag',type:'enum',value:'Sale',omit:'',options:[{label:'none',value:''},{label:'Sale',value:'Sale'}]},{prop:'stepper',type:'bool',value:true},{prop:'mobile',type:'bool',value:false}]})), V(h('b',null,'All variants'), h('div',{className:'col',style:{maxWidth:680}},
- V('checkbox · default · info · tag', h(N.ConfiguratorRow,{label:'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy',info:'Tray caddy included.',tag:'Sale',price:4884,oldPrice:5200})),
- V('checkbox · selected · stepper · tag turns white', h(N.ConfiguratorRow,{label:'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy',info:'Tray caddy included.',tag:'Sale',price:4884,oldPrice:5200,defaultSelected:true})),
- V('radio · selected · error · hover or focus the warning for the reason', h(N.ConfiguratorRow,{label:'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy',selector:'radio',tag:'Sale',price:4884,oldPrice:5200,defaultSelected:true,defaultQuantity:14,error:'Not compatible with the PERC H330 controller. Choose a SAS drive.'})),
- )), V(h('b',{style:{display:'block',marginTop:24}},'Mobile · 343px'), h('div',{className:'col',style:{maxWidth:343}},
- V('no stepper · short name · one line', h(N.ConfiguratorRow,{mobile:true,selector:'radio',name:'m-raid',label:'Dell HBA355i Front Host Bus Adapter',price:140,stepper:false,unit:' '})),
- V('no stepper · long name wraps, price stays on the right', h(N.ConfiguratorRow,{mobile:true,selector:'radio',name:'m-raid',label:'Dell PERC H755 Front RAID Controller with 8GB Cache',price:1390,stepper:false,unit:' '})),
- V('no stepper · selected', h(N.ConfiguratorRow,{mobile:true,selector:'radio',name:'m-raid2',label:'Dell PERC H355 Front RAID Controller',price:590,stepper:false,unit:' ',defaultSelected:true})),
- V('stepper · short name · stepper and price on line 2', h(N.ConfiguratorRow,{mobile:true,label:'HDD 8TB SAS 12Gb/s',price:280,defaultSelected:true,defaultQuantity:4})),
- V('stepper · long name wraps', h(N.ConfiguratorRow,{mobile:true,label:'Microsoft Windows Server 2025 Datacenter 16-Core License',price:6770,defaultSelected:true,defaultQuantity:4})),
- V('stepper · old price · error (tap the warning)', h(N.ConfiguratorRow,{mobile:true,label:'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy',price:4884,oldPrice:5200,defaultSelected:true,defaultQuantity:14,error:'Not compatible with the PERC H330 controller. Choose a SAS drive.'}))))));
+var N = window.NSL, h = React.createElement, useState = React.useState;
+var DRIVES = [
+  { id: 'tray', label: 'Dell Empty Drive Tray caddy for 3.5" Gen16', price: 25 },
+  { id: 'adp', label: 'Dell adapter SFF 2.5" to LFF 3.5" (9W8C4)', price: 7, info: 'Fits one 2.5" drive into a 3.5" bay.' },
+  { id: 'h1', label: 'HDD 4TB SAS 7.2K 3.5" 6Gb/s with Tray caddy', price: 75 },
+  { id: 'h2', label: 'HDD 4TB SAS 7.2K 3.5" 12Gb/s with Tray caddy', price: 120 },
+  { id: 'h3', label: 'HDD 6TB SAS 7.2K 3.5" 6Gb/s with Tray caddy', price: 135, oldPrice: 160 },
+  { id: 'h4', label: 'HDD 8TB SAS 7.2K 3.5" 6Gb/s with Tray caddy', price: 235 }];
+/* A real list: checkbox rows with quantities, bays shared by all rows (max = what is left), smart dividers between plain rows. */
+function DriveList(p) {
+  var s = useState({ adp: 2, h1: 1 }), q = s[0], BAYS = 12;
+  var used = Object.keys(q).reduce(function (a, k) { return a + q[k]; }, 0);
+  return h('div', { className: 'list' }, DRIVES.map(function (d) {
+    var n = q[d.id];
+    return h(N.ConfiguratorRow, { key: d.id, mobile: p.mobile, label: d.label, info: d.info, price: d.price, oldPrice: d.oldPrice, selected: !!n, quantity: n || 1,
+      max: (n || 0) + BAYS - used, maxHint: 'All drive bays are occupied.',
+      onSelect: function (v) { var o = Object.assign({}, q); if (v && used < BAYS) o[d.id] = 1; else delete o[d.id]; s[1](o); },
+      onQuantityChange: function (v) { var o = Object.assign({}, q); o[d.id] = v; s[1](o); } });
+  }));
+}
+var COLO = [
+  { id: 'none', label: 'No colocation', price: 0 },
+  { id: 'mia2', label: 'Miami 2 | FL | USA · 365 Data Centers', price: 'From $110', fast: true, info: 'Tier III, 2N power. Rack-ready in 48 hours.' },
+  { id: 'sfo', label: 'San-Francisco | CA | USA · Digital Realty', price: 'From $135', fast: true, info: 'SOC 2, ISO 27001.' },
+  { id: 'waw', label: 'Warsaw | Poland · Atman', price: 'Ask manager', info: 'EU location.' }];
+function ColoList(p) {
+  var s = useState('mia2');
+  return h('div', { className: 'list' }, COLO.map(function (c) {
+    return h(N.ConfiguratorRow, { key: c.id, selector: 'radio', name: 'colo-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: c.label, info: c.info, price: c.price, unit: '', stepper: false,
+      selected: s[0] === c.id, onSelect: function () { s[1](c.id); },
+      meta: c.fast && h(N.Tag, { size: 'sm', color: 'secondary', variant: 'text', iconLeft: 'zap' }, 'Fast deployment') });
+  }));
+}
+function RamList(p) {
+  var s = useState({ id: 'r64', q: 8 });
+  var R = [{ id: 'r32', gb: 32, label: '32GB DDR5 4800MHz RDIMM', price: 95 }, { id: 'r64', gb: 64, label: '64GB DDR5 4800MHz RDIMM', price: 180 }, { id: 'r128', gb: 128, label: '128GB DDR5 4800MHz RDIMM', price: 520 }];
+  return h('div', { className: 'list' }, R.map(function (r) {
+    var on = s[0].id === r.id, max = Math.min(16, Math.floor(1536 / r.gb));
+    return h(N.ConfiguratorRow, { key: r.id, selector: 'radio', name: 'ram-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: r.label, price: r.price, selected: on, quantity: s[0].q,
+      max: max, maxHint: max < 16 ? 'Maximum memory capacity reached (1536 GB).' : 'All 16 memory slots are occupied.',
+      onSelect: function () { s[1]({ id: r.id, q: Math.min(s[0].q, max) }); }, onQuantityChange: function (v) { s[1]({ id: r.id, q: v }); } });
+  }));
+}
+function Sample(p) {
+  return h('div', { className: 'col' },
+    h('div', null, h('div', { className: 'cap' }, 'Drives · checkbox + stepper · 12 bays shared'), h(DriveList, p)),
+    h('div', null, h('div', { className: 'cap' }, 'Memory · radio + stepper · capacity limit'), h(RamList, p)),
+    h('div', null, h('div', { className: 'cap' }, 'Colocation · radio · tag in the meta slot'), h(ColoList, p)));
+}
+var L = 'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy';
+function st(label, props) { return V(label, h('div', { className: 'list' }, h(N.ConfiguratorRow, Object.assign({ label: L, price: 488, info: 'Tray caddy included.' }, props)))); }
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  V(h('b', null, 'Playground'), h(Playground, { name: 'ConfiguratorRow', component: N.ConfiguratorRow, base: { label: L, info: 'Tray caddy included.', price: 488, oldPrice: 520, maxHint: 'All drive bays are occupied.', max: 12 }, wrap: function (e) { return h('div', { style: { width: '100%', maxWidth: 680 } }, e); }, controls: [
+    { prop: 'selector', type: 'enum', value: 'checkbox', options: ['checkbox', 'radio'] }, { prop: 'selected', type: 'bool', value: true }, { prop: 'stepper', type: 'bool', value: true },
+    { prop: 'warning', type: 'bool', value: false }, { prop: 'error', type: 'bool', value: false }, { prop: 'incompatible', type: 'bool', value: false }, { prop: 'disabled', type: 'bool', value: false },
+    { prop: 'tag', type: 'enum', value: '', omit: '', options: [{ label: 'none', value: '' }, { label: 'Sale', value: 'Sale' }] }, { prop: 'mobile', type: 'bool', value: false }] })),
+  V(h('b', null, 'Desktop · real lists (smart dividers, shared limits)'), h('div', { style: { maxWidth: 760 } }, h(Sample, {}))),
+  V(h('b', { style: { display: 'block', marginTop: 24 } }, 'Mobile · 375px and 320px (8px outer inset, as in the configurator)'), h('div', { className: 'g' },
+    h('div', { className: 'ph', style: { width: 375 } }, h(Sample, { mobile: true })),
+    h('div', { className: 'ph', style: { width: 320 } }, h(Sample, { mobile: true })))),
+  V(h('b', { style: { display: 'block', marginTop: 24 } }, 'States · lowest to highest priority'), h('div', { className: 'col', style: { maxWidth: 680 } },
+    st('default (hover: bg-subtle)', {}),
+    st('selected · brand-subtle + 1px brand outline', { defaultSelected: true, defaultQuantity: 2 }),
+    st('disabled', { disabled: true }),
+    st('incompatible · not selected (focus the icon for the reason)', { incompatible: 'Needs a SAS controller. Choose PERC H755 first.' }),
+    st('warning', { warning: 'Only 2 left in stock.' }),
+    st('selected + warning', { defaultSelected: true, defaultQuantity: 2, warning: 'Only 2 left in stock.' }),
+    st('selected + error', { defaultSelected: true, defaultQuantity: 14, error: 'Not compatible with the PERC H330 controller. Choose a SAS drive.' }),
+    st('prices · old price, zero, on request', { oldPrice: 520 }),
+    V('free / on request', h('div', { className: 'list' }, h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'iDRAC9 Enterprise', tag: 'Included', price: 0, unit: '', stepper: false, defaultSelected: true }), h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'Custom cable kit', price: 'On request', unit: '', stepper: false }))),
+    V('description slot (for a future name + specs split)', h('div', { className: 'list' }, h(N.ConfiguratorRow, { label: '4TB SAS · 12Gb/s', description: '7.2K RPM · 3.5" · with caddy', price: 120 })))))));
 </script>
 </body>
 </html>

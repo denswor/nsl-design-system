@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=360 width=1160 subtitle="filters + count + view switch" -->
+<style>body{margin:0;padding:16px;background:var(--bg-default);color:var(--text-primary);font-family:var(--font-sans)}.gap{height:32px}</style>
+<div id="root"></div>
+<script>
+var N = window.NSL, h = React.createElement;
+var G = [{ k: 'gen', t: 'Generation', o: ['13G', '14G', '15G', '16G'] }, { k: 'u', t: 'Size', o: ['1U', '2U', '4U'] }, { k: 'type', t: 'Type', o: ['GPU', 'Tower', 'Blade'] }, { k: 'drv', t: 'Drives', o: ['SFF', 'LFF', 'NVMe'] }, { k: 'cpu', t: 'CPU', o: ['AMD EPYC', 'Xeon Scalable', 'Xeon E'] }];
+var VIEWS = [{ label: 'Grid', value: 'grid', icon: 'grid' }, { label: 'List', value: 'list', icon: 'list' }, { label: 'Compare', value: 'table', icon: 'table' }];
+function Bar(p) {
+  var s = React.useState({ gen: ['15G', '16G'], drv: ['NVMe'] }), sel = s[0];
+  var v = React.useState('grid');
+  var any = Object.keys(sel).some(function (k) { return sel[k] && sel[k].length; });
+  var sum = G.filter(function (g) { return sel[g.k] && sel[g.k].length; }).map(function (g) { return sel[g.k].join(', '); }).join(' · ');
+  return h(N.FilterBar, { count: any ? 9 : 68, countLabel: 'models', showClear: any, onClear: function () { s[1]({}); }, summary: p.summary && any ? sum : undefined, reserveSummary: !!p.summary,
+    aside: h(N.ButtonGroup, { size: 'sm', items: VIEWS, value: v[0], onChange: v[1] }) },
+    G.map(function (g) { return h(N.FilterSelect, { key: g.k, size: 'sm', display: p.display, label: g.t, options: g.o, value: sel[g.k] || [], onChange: function (a) { var n = Object.assign({}, sel); n[g.k] = a; s[1](n); } }); }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null, h(Bar, { display: 'count' }), h('div', { className: 'gap' }), h(Bar, { display: 'count', summary: true })));
+</script>

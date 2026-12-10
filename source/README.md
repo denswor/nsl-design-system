@@ -77,6 +77,8 @@ NewServerLife sells refurbished and new server hardware: servers, chassis, stora
 - Sizes are `xl | lg | md | sm`, with `lg` as the default for buttons and inputs, matching Figma.
 - Variable-length lists (specs, tags, badges) are arrays in props. The Figma "Show Spec 1-6 / Show Tag 1-8" reserve-slot booleans are a Figma workaround and have no equivalent in code.
 - Filled `Button variant="primary"`: one per view (see One CTA).
+- Catalog and model pages (2026-12-08): one comparison look, `CompareTable` (name link + Mono meta, tags with NVMe in `secondary` outline, status badges, price, row action); filters as one `FilterBar` line of `FilterSelect`s with the result count and the Grid / List / Compare `ButtonGroup` on the right; `DriveBays` for drive cages (NVMe blue, never pink); `PageNav` for the sticky in-page bar under the header.
+- Actions inside cards, list rows and table rows go in three steps: `primary-subtle` at rest, brand border while the row / card is hovered or focused, filled primary on the button's own hover.
 
 
 
