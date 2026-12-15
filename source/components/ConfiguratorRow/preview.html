@@ -1,4 +1,4 @@
-<!-- @dsCard group="Commerce" height=2600 -->
+<!-- @dsCard group="Commerce" height=3600 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ConfiguratorRow</title>
@@ -79,7 +79,7 @@ function DriveList(p) {
   var used = Object.keys(q).reduce(function (a, k) { return a + q[k]; }, 0);
   return h('div', { className: 'list' }, DRIVES.map(function (d) {
     var n = q[d.id];
-    return h(N.ConfiguratorRow, { key: d.id, mobile: p.mobile, label: d.label, info: d.info, price: d.price, oldPrice: d.oldPrice, selected: !!n, quantity: n || 1,
+    return h(N.ConfiguratorRow, { key: d.id, mobile: p.mobile, label: d.label, info: d.info, price: d.price, oldPrice: d.oldPrice, selected: !!n, quantity: n || 1, reserve: { unit: '$235', total: '$2,820', old: '$160', qty: '12' }, /* one reserve per list: steppers line up */
       max: (n || 0) + BAYS - used, maxHint: 'All drive bays are occupied.',
       onSelect: function (v) { var o = Object.assign({}, q); if (v && used < BAYS) o[d.id] = 1; else delete o[d.id]; s[1](o); },
       onQuantityChange: function (v) { var o = Object.assign({}, q); o[d.id] = v; s[1](o); } });
@@ -87,15 +87,16 @@ function DriveList(p) {
 }
 var COLO = [
   { id: 'none', label: 'No colocation', price: 0 },
-  { id: 'mia2', label: 'Miami 2 | FL | USA · 365 Data Centers', price: 'From $110', fast: true, info: 'Tier III, 2N power. Rack-ready in 48 hours.' },
-  { id: 'sfo', label: 'San-Francisco | CA | USA · Digital Realty', price: 'From $135', fast: true, info: 'SOC 2, ISO 27001.' },
-  { id: 'waw', label: 'Warsaw | Poland · Atman', price: 'Ask manager', info: 'EU location.' }];
+  { id: 'mia2', label: 'Miami 2 | FL | USA · 365 Data Centers', price: 110, fast: true, info: 'Tier III, 2N power. Rack-ready in 48 hours.' },
+  { id: 'sfo', label: 'San-Francisco | CA | USA · Digital Realty', price: 135, fast: true, info: 'SOC 2, ISO 27001.' },
+  { id: 'waw', label: 'Warsaw | Poland · Atman', info: 'EU location.' }];
 function ColoList(p) {
   var s = useState('mia2');
   return h('div', { className: 'list' }, COLO.map(function (c) {
-    return h(N.ConfiguratorRow, { key: c.id, selector: 'radio', name: 'colo-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: c.label, info: c.info, price: c.price, unit: '', stepper: false,
+    return h(N.ConfiguratorRow, { key: c.id, selector: 'radio', name: 'colo-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: c.label, info: c.info, stepper: false,
+      price: c.price, pricePrefix: c.price ? 'From' : undefined, priceText: c.price === undefined ? 'Ask manager' : undefined,
       selected: s[0] === c.id, onSelect: function () { s[1](c.id); },
-      meta: c.fast && h(N.Tag, { size: 'sm', color: 'secondary', variant: 'text', iconLeft: 'zap' }, 'Fast deployment') });
+      badges: c.fast ? [{ label: 'Fast deployment', placement: 'block', icon: 'zap' }] : undefined });
   }));
 }
 function RamList(p) {
@@ -103,7 +104,7 @@ function RamList(p) {
   var R = [{ id: 'r32', gb: 32, label: '32GB DDR5 4800MHz RDIMM', price: 95 }, { id: 'r64', gb: 64, label: '64GB DDR5 4800MHz RDIMM', price: 180 }, { id: 'r128', gb: 128, label: '128GB DDR5 4800MHz RDIMM', price: 520 }];
   return h('div', { className: 'list' }, R.map(function (r) {
     var on = s[0].id === r.id, max = Math.min(16, Math.floor(1536 / r.gb));
-    return h(N.ConfiguratorRow, { key: r.id, selector: 'radio', name: 'ram-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: r.label, price: r.price, selected: on, quantity: s[0].q,
+    return h(N.ConfiguratorRow, { key: r.id, selector: 'radio', name: 'ram-' + (p.mobile ? 'm' : 'd'), mobile: p.mobile, label: r.label, price: r.price, selected: on, quantity: s[0].q, reserve: { unit: '$520', total: '$6,240', qty: '16' },
       max: max, maxHint: max < 16 ? 'Maximum memory capacity reached (1536 GB).' : 'All 16 memory slots are occupied.',
       onSelect: function () { s[1]({ id: r.id, q: Math.min(s[0].q, max) }); }, onQuantityChange: function (v) { s[1]({ id: r.id, q: v }); } });
   }));
@@ -112,7 +113,28 @@ function Sample(p) {
   return h('div', { className: 'col' },
     h('div', null, h('div', { className: 'cap' }, 'Drives · checkbox + stepper · 12 bays shared'), h(DriveList, p)),
     h('div', null, h('div', { className: 'cap' }, 'Memory · radio + stepper · capacity limit'), h(RamList, p)),
-    h('div', null, h('div', { className: 'cap' }, 'Colocation · radio · tag in the meta slot'), h(ColoList, p)));
+    h('div', null, h('div', { className: 'cap' }, 'Colocation · radio · From / on request · block badge'), h(ColoList, p)),
+    h('div', null, h('div', { className: 'cap' }, 'Stress · one reserve: $75 … $12,800 × up to 32 = $409,600'), h(StressList, p)));
+}
+/* Stage 2 stress values: rows share one reserve, so the stepper, × and = stay put from row to row and from 1 to 32. */
+var STRESS = [
+  { id: 's1', label: 'HDD 4TB SAS 7.2K 3.5" 6Gb/s', price: 75, q: 1 },
+  { id: 's2', label: 'Broadcom 57412 (2 × 10GbE SFP+) PCIe', price: 800, q: 2 },
+  { id: 's3', label: 'Direct Liquid Cooling kit for 350W TDP processors, rear manifold and leak detection', price: 1450, oldPrice: 1900, q: 9, badges: [{ label: 'Sale 24%' }] },
+  { id: 's4', label: 'DELL SSD 2.5 30.72TB NVMe Gen4 with Tray Caddy', price: 12800, q: 16 },
+  { id: 's5', label: 'NVIDIA H100 80GB PCIe accelerator', price: 12800, oldPrice: 14900, q: 28, badges: [{ label: 'Sale 14%' }, { label: 'New' }] },
+  { id: 's6', label: 'NVIDIA H100 80GB SXM5 accelerator, liquid-cooled, with NVLink bridge', price: 12800, q: 32, badges: [{ label: 'Recommended for AI training', placement: 'block', icon: 'zap' }] },
+  { id: 's7', label: 'Not selected: shows the unit price', price: 12800, oldPrice: 14900, q: 0, badges: [{ label: 'Sale 14%' }] }];
+var STRESS_RES = { unit: '$14,900', total: '$409,600', old: '$14,900', qty: '32' };
+function StressList(p) {
+  var s = useState(function () { var o = {}; STRESS.forEach(function (x) { if (x.q) o[x.id] = x.q; }); return o; }), q = s[0];
+  return h('div', { className: 'list' }, STRESS.map(function (x) {
+    var n = q[x.id];
+    return h(N.ConfiguratorRow, { key: x.id, mobile: p.mobile, label: x.label, price: x.price, oldPrice: x.oldPrice, badges: x.badges, max: 32, reserve: STRESS_RES, flash: true,
+      selected: !!n, quantity: n || 1,
+      onSelect: function (v) { var o = Object.assign({}, q); if (v) o[x.id] = 1; else delete o[x.id]; s[1](o); },
+      onQuantityChange: function (v) { var o = Object.assign({}, q); o[x.id] = v; s[1](o); } });
+  }));
 }
 var L = 'SSD 800GB SATA 2.5" 6Gb/s with Tray caddy';
 function st(label, props) { return V(label, h('div', { className: 'list' }, h(N.ConfiguratorRow, Object.assign({ label: L, price: 488, info: 'Tray caddy included.' }, props)))); }
@@ -120,7 +142,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   V(h('b', null, 'Playground'), h(Playground, { name: 'ConfiguratorRow', component: N.ConfiguratorRow, base: { label: L, info: 'Tray caddy included.', price: 488, oldPrice: 520, maxHint: 'All drive bays are occupied.', max: 12 }, wrap: function (e) { return h('div', { style: { width: '100%', maxWidth: 680 } }, e); }, controls: [
     { prop: 'selector', type: 'enum', value: 'checkbox', options: ['checkbox', 'radio'] }, { prop: 'selected', type: 'bool', value: true }, { prop: 'stepper', type: 'bool', value: true },
     { prop: 'warning', type: 'bool', value: false }, { prop: 'error', type: 'bool', value: false }, { prop: 'incompatible', type: 'bool', value: false }, { prop: 'disabled', type: 'bool', value: false },
-    { prop: 'tag', type: 'enum', value: '', omit: '', options: [{ label: 'none', value: '' }, { label: 'Sale', value: 'Sale' }] }, { prop: 'mobile', type: 'bool', value: false }] })),
+    { prop: 'badges', type: 'enum', value: 'inline', omit: 'none', options: ['none', 'inline', 'block', 'both'], map: function (v) { return { none: undefined, inline: [{ label: 'Sale 6%' }], block: [{ label: 'Fast deployment', placement: 'block', icon: 'zap' }], both: [{ label: 'Sale 6%' }, { label: 'New' }, { label: 'Fast deployment', placement: 'block', icon: 'zap' }] }[v]; } }, { prop: 'mobile', type: 'bool', value: false }] })),
   V(h('b', null, 'Desktop · real lists (smart dividers, shared limits)'), h('div', { style: { maxWidth: 760 } }, h(Sample, {}))),
   V(h('b', { style: { display: 'block', marginTop: 24 } }, 'Mobile · 375px and 320px (8px outer inset, as in the configurator)'), h('div', { className: 'g' },
     h('div', { className: 'ph', style: { width: 375 } }, h(Sample, { mobile: true })),
@@ -134,7 +156,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
     st('selected + warning', { defaultSelected: true, defaultQuantity: 2, warning: 'Only 2 left in stock.' }),
     st('selected + error', { defaultSelected: true, defaultQuantity: 14, error: 'Not compatible with the PERC H330 controller. Choose a SAS drive.' }),
     st('prices · old price, zero, on request', { oldPrice: 520 }),
-    V('free / on request', h('div', { className: 'list' }, h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'iDRAC9 Enterprise', tag: 'Included', price: 0, unit: '', stepper: false, defaultSelected: true }), h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'Custom cable kit', price: 'On request', unit: '', stepper: false }))),
+    V('free / on request', h('div', { className: 'list' }, h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'iDRAC9 Enterprise', badges: [{ label: 'Included', variant: 'subtle', color: 'success' }], price: 0, stepper: false, defaultSelected: true }), h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'Custom cable kit', priceText: 'On request', stepper: false }), h(N.ConfiguratorRow, { selector: 'radio', name: 'pr', label: 'Colocation, monthly', price: 110, pricePrefix: 'From', stepper: false }))),
     V('description slot (for a future name + specs split)', h('div', { className: 'list' }, h(N.ConfiguratorRow, { label: '4TB SAS · 12Gb/s', description: '7.2K RPM · 3.5" · with caddy', price: 120 })))))));
 </script>
 </body>
