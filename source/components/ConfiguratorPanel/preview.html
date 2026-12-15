@@ -1,0 +1,21 @@
+<!-- @dsCard group="Commerce" height=620 -->
+<div id="root" style="padding:16px;max-width:760px"></div>
+<script>
+var h = React.createElement, N = window.NSL, useState = React.useState;
+var ED = [{ id: 'none', label: 'No OS', price: 0 }, { id: 'std', label: 'Microsoft Windows Server 2025 Standard License', price: 1176, lines: [{ label: '16-core license', qty: 1, unit: 1176, amount: 1176 }, { label: '2-core license', qty: 4, unit: 147, amount: 588 }], total: 1764 },
+  { id: 'dc', label: 'Microsoft Windows Server 2025 Datacenter License', price: 6770, lines: [{ label: '16-core license', qty: 1, unit: 6770, amount: 6770 }, { label: '2-core license', qty: 4, unit: 846, amount: 3384 }], total: 10154 }];
+function Demo() {
+  var s = useState('std'), v = s[0];
+  return h('div', null,
+    h(N.Notification, { type: 'info', compact: true, title: 'License packs are calculated automatically' }, 'Based on the physical cores in your selected CPUs.'),
+    h('div', { style: { display: 'flex', flexDirection: 'column', marginTop: 12 } }, ED.map(function (e) {
+      return h(N.ConfiguratorRow, { key: e.id, selector: 'radio', name: 'os-demo', label: e.label, selected: v === e.id, onSelect: function () { s[1](e.id); }, price: e.price, pricePrefix: e.id === 'none' ? undefined : 'From', stepper: false, unit: ' ',
+        panel: e.lines && h(React.Fragment, null,
+          h('p', { style: { margin: 0 } }, '2 processors × 12 cores = ', h('b', null, '24 physical cores')),
+          h(N.CostBreakdown, { lines: e.lines, total: { label: 'Core license total', amount: e.total }, note: 'Covers all 24 physical cores', noteTone: 'success' }),
+          h(N.Disclosure, { variant: 'inline', title: 'How licensing is calculated' }, 'Each processor counts as at least 8 cores, the server as at least 16.')),
+        panelProps: { title: 'Your configuration', live: '' } });
+    })));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

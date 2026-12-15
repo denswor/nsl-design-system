@@ -1,4 +1,4 @@
-<!-- @dsCard group="Display" height=356 -->
+<!-- @dsCard group="Display" height=900 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Price</title>
@@ -66,7 +66,14 @@
 </script>
 <script>
 var N = window.NSL, h = React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b',null,'Playground'), h(Playground,{name:'Price',component:N.Price,base:{value:6560},controls:[{prop:'size',type:'enum',value:'lg',options:['lg','md','sm']},{prop:'prefix',type:'text',value:'from'},{prop:'oldValue',label:'old price',type:'bool',value:true,map:function(v){return v?11680:undefined}},{prop:'unit',type:'enum',value:'',omit:'',options:[{label:'none',value:''},{label:'/ ea.',value:'/ ea.'}]}]})), V(h('b',null,'All variants'), h('div',{className:'g'}, V('size="lg" · prefix · old price', h(N.Price,{prefix:'from',value:6560,oldValue:11680})), V('size="md" · unit', h(N.Price,{size:'md',value:4884,oldValue:5200,unit:'/ ea.'})), V('size="sm"', h(N.Price,{size:'sm',value:680}))))));
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',null, V(h('b',null,'Playground'), h(Playground,{name:'Price',component:N.Price,base:{value:6560},controls:[{prop:'size',type:'enum',value:'lg',options:['lg','md','sm']},{prop:'prefix',type:'text',value:'from'},{prop:'oldValue',label:'old price',type:'bool',value:true,map:function(v){return v?11680:undefined}},{prop:'unit',type:'enum',value:'',omit:'',options:[{label:'none',value:''},{label:'/ ea.',value:'/ ea.'}]}]})), V(h('b',null,'All variants'), h('div',{className:'g'}, V('size="lg" · prefix · old price', h(N.Price,{prefix:'from',value:6560,oldValue:11680})), V('size="md" · unit', h(N.Price,{size:'md',value:4884,oldValue:5200,unit:'/ ea.'})), V('size="sm"', h(N.Price,{size:'sm',value:680})))),
+ V(h('b',null,'variant="line" · configurator and cart lines'), h('div',{className:'col',style:{alignItems:'flex-end',maxWidth:420}},
+  V('regular', h(N.Price,{variant:'line',value:800})), V('amount (emphasis)', h(N.Price,{variant:'line',value:800,emphasis:true})),
+  V('old + current', h(N.Price,{variant:'line',value:800,oldValue:1000,emphasis:true})), V('From', h(N.Price,{variant:'line',value:110,prefix:'From',emphasis:true})),
+  V('zero', h(N.Price,{variant:'line',value:0,emphasis:true})), V('on request', h(N.Price,{variant:'line',value:'Ask manager'})),
+  V('unit × qty = total (inline)', h(N.Price,{variant:'line',value:800,qty:4,reserve:{unit:'$14,900',total:'$409,600'}})),
+  V('inline with an old unit price', h('div',{style:{paddingTop:16}}, h(N.Price,{variant:'line',value:12800,oldValue:14900,qty:32,reserve:{unit:'$14,900',total:'$409,600'}}))),
+  V('stacked (phones)', h(N.Price,{variant:'line',value:12800,oldValue:14900,qty:28,layout:'stacked',reserve:{unit:'$14,900',total:'$409,600',old:'$14,900',qty:'32'}}))))));
 </script>
 </body>
 </html>
